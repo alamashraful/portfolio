@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Ashraful Alam — Software Engineer & AI Developer</title>
+<meta name="description" content="14+ years enterprise backend, MSc AI @ JYU. Open to roles in Finland (A‑permit).">
+<!-- Google Fonts (lightweight, no JS libs) -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & VARIABLES ========== */
+:root {
+  --bg:       #f8f7f5;
+  --bg2:      #ffffff;
+  --bg3:      #f0eeeb;
+  --text:     #1a1a1a;
+  --muted:    #5a5a5a;
+  --accent:   #1a4e72;
+  --accent-h: #0f3350;
+  --border:   #ddd9d4;
+  --tag-bg:   #e8edf2;
+  --tag-text: #1a4e72;
+  --green:    #1a6b4a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.container { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+
+/* ========== NAVIGATION ========== */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248,247,245,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+.nav-inner {
+  max-width: 860px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  font-weight: 500; color: var(--accent); text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  color: var(--muted); text-decoration: none; letter-spacing: 0.06em;
+  transition: color 0.15s; padding: 2px 0;
+}
+.nav-links a:hover, .nav-links a[aria-current="true"] { color: var(--accent); }
+
+/* ========== HERO ========== */
+#hero { padding: 80px 0 64px; }
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  color: var(--green); letter-spacing: 0.1em; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 20px; height: 1px; background: var(--green);
+}
+h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(36px, 6vw, 58px); font-weight: 600;
+  line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+h1 .name-em { color: var(--accent); }
+.hero-role {
+  font-family: 'IBM Plex Mono', monospace; font-size: 14px;
+  color: var(--muted); margin-bottom: 20px; letter-spacing: 0.02em;
+}
+.hero-bio {
+  font-size: 17px; color: var(--muted); max-width: 560px;
+  line-height: 1.8; font-weight: 300; margin-bottom: 28px;
+}
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px;
+}
+.chip {
+  background: var(--tag-bg); color: var(--tag-text);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  padding: 4px 12px; border-radius: 20px;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 22px; font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+  border-radius: 4px; transition: all 0.18s;
+}
+.btn-primary {
+  background: var(--accent); color: #fff; border: 2px solid var(--accent);
+}
+.btn-primary:hover { background: var(--accent-h); border-color: var(--accent-h); }
+.btn-outline {
+  background: transparent; color: var(--accent);
+  border: 2px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--accent); background: var(--tag-bg); }
+
+/* ========== SECTION COMMON ========== */
+.section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+section { padding: 60px 0; }
+.section-header { margin-bottom: 36px; }
+.section-eyebrow {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--green); letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(24px, 3.5vw, 32px); font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ========== SKILLS (HIGHLIGHTED TECH STACK) ========== */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.skill-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 20px 22px; border-radius: 6px;
+}
+.skill-card h3 {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 10px; font-weight: 500;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  background: var(--tag-bg); color: var(--tag-text);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  padding: 2px 9px; border-radius: 3px;
+}
+
+/* ========== EXPERIENCE ========== */
+.exp-list { display: flex; flex-direction: column; }
+.exp-item {
+  display: grid; grid-template-columns: 180px 1fr;
+  gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--border);
+}
+.exp-item:last-child { border-bottom: none; }
+.exp-left { padding-top: 3px; }
+.exp-company {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--accent); letter-spacing: 0.06em; margin-bottom: 3px;
+  font-weight: 500;
+}
+.exp-period { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+.exp-role {
+  font-family: 'Source Serif 4', Georgia, serif; font-size: 18px;
+  font-weight: 600; margin-bottom: 4px;
+}
+.exp-role-sub {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  color: var(--accent); margin-bottom: 12px;
+}
+.exp-intro { font-size: 14px; color: var(--muted); margin-bottom: 12px; line-height: 1.7; }
+.exp-bullets { padding-left: 16px; margin-bottom: 12px; }
+.exp-bullets li {
+  font-size: 14px; color: var(--text); margin-bottom: 5px;
+  line-height: 1.65; list-style: disc;
+}
+.exp-bullets li::marker { color: var(--accent); }
+strong { font-weight: 600; }
+.tech-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tech-tag {
+  background: var(--tag-bg); color: var(--tag-text);
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  padding: 2px 8px; border-radius: 3px;
+}
+
+/* ========== PROJECTS ========== */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.proj-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 24px; border-radius: 6px;
+  display: flex; flex-direction: column;
+}
+.proj-status {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;
+}
+.proj-status.ongoing { color: var(--green); }
+.proj-status.done { color: var(--muted); }
+.proj-name {
+  font-family: 'Source Serif 4', Georgia, serif; font-size: 17px;
+  font-weight: 600; margin-bottom: 6px;
+}
+.proj-outcome {
+  font-size: 13px; color: var(--accent); font-style: italic;
+  margin-bottom: 8px; line-height: 1.6;
+}
+.proj-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; flex: 1; }
+.proj-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.proj-link {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--border);
+}
+.proj-link:hover { border-color: var(--accent); }
+
+/* ========== EDUCATION ========== */
+.edu-list { display: flex; flex-direction: column; gap: 16px; }
+.edu-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 24px 26px; border-radius: 6px;
+  display: grid; grid-template-columns: 42px 1fr; gap: 18px; align-items: start;
+}
+.edu-badge {
+  width: 42px; height: 42px; background: var(--tag-bg);
+  border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; font-size: 20px;
+}
+.edu-degree {
+  font-family: 'Source Serif 4', Georgia, serif; font-size: 17px;
+  font-weight: 600; margin-bottom: 2px;
+}
+.edu-school {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--accent); margin-bottom: 2px;
+}
+.edu-period { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.edu-detail { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ========== TESTIMONIALS & WHY FINLAND ========== */
+.testimonial-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-top: 20px;
+}
+.testimonial-card {
+  background: var(--bg2); border-left: 4px solid var(--accent);
+  padding: 20px; border-radius: 4px;
+}
+.testimonial-text {
+  font-size: 14px; font-style: italic; color: var(--text);
+  margin-bottom: 8px;
+}
+.testimonial-author {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--accent);
+}
+.why-finland {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 24px; border-radius: 6px; margin-top: 20px;
+}
+.why-finland p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+/* ========== CONTACT ========== */
+.contact-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+.contact-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 18px 20px; border-radius: 6px; text-decoration: none;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: border-color 0.15s;
+}
+.contact-card:hover { border-color: var(--accent); }
+.contact-icon { font-size: 18px; line-height: 1; margin-top: 2px; }
+.contact-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 3px;
+}
+.contact-val { font-size: 13px; color: var(--text); word-break: break-all; }
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0; text-align: center;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--muted);
+}
+.footer-lang {
+  margin-top: 8px; display: flex; justify-content: center; gap: 24px;
+}
+.footer-lang span { display: inline-block; }
+
+/* ========== SCROLL REVEAL ========== */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+}
+
+/* ========== PRINT STYLES ========== */
+@media print {
+  nav, .cta-row, .btn, .contact-card, footer .footer-lang, .section-divider {
+    display: none;
+  }
+  body { background: white; font-size: 12pt; }
+  .container { max-width: 100%; padding: 0; }
+  .exp-item { grid-template-columns: 1fr; gap: 4px; break-inside: avoid; }
+  a { text-decoration: none; color: black; }
+  .proj-card, .skill-card, .edu-card, .testimonial-card, .why-finland {
+    border: 1px solid #ccc; background: white;
+  }
+  h2, h1 { color: black; }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .exp-item { grid-template-columns: 1fr; gap: 4px; }
+  .nav-links { display: none; }
+  h1 { font-size: 32px; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" style="position:absolute;left:-9999px;top:4px;background:#fff;color:#1a4e72;padding:8px 16px;z-index:999;border-radius:4px;font-weight:600" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
+
+<nav aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero" aria-label="Back to top">Ashraful Alam</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<div class="container">
+
+  <!-- HERO -->
+  <section id="hero" aria-labelledby="hero-name">
+    <div class="hero-eyebrow">🇫🇮 Available for opportunities · Jyväskylä, Finland (A‑permit)</div>
+    <h1 id="hero-name">Md <span class="name-em">Ashraful Alam</span></h1>
+    <p class="hero-role">Software Engineer & AI Developer</p>
+    <p class="hero-bio">
+      14+ years building enterprise backend systems. Currently pursuing an MSc in Artificial Intelligence
+      at the University of Jyväskylä.<br \> <strong>Why Finland?</strong> I moved here to study, immerse in the Nordic tech culture, 
+      and contribute to ethical, high‑quality software — from AI‑driven health tech to sustainable cloud services.
+      Finnish (A1, actively learning, aiming for B1 by end of 2026).
+    </p>
+    <div class="hero-chips">
+      <span class="chip">Java · Spring Boot</span>
+      <span class="chip">Python · FastAPI</span>
+      <span class="chip">Machine Learning · RAG</span>
+      <span class="chip">PostgreSQL · MSSQL</span>
+      <span class="chip">A‑Permit · Open to relocation</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:alammdashraful1987@gmail.com">📧 Get in touch</a>
+      <a class="btn btn-outline" href="cv_md_ashraful_alam.pdf" download>📄 Download CV (PDF)</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/mdashraful" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/alamashraful" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- SKILLS (HIGHLIGHTED) -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <div class="section-header">
+      <p class="section-eyebrow">Expertise</p>
+      <h2 id="skills-heading">Technical Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><h3>Backend & APIs</h3><div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">Hibernate</span></div></div>
+      <div class="skill-card reveal"><h3>AI / ML</h3><div class="tags"><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">NLP</span><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">ChromaDB</span><span class="tag">LLM APIs</span></div></div>
+      <div class="skill-card reveal"><h3>Data & Databases</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MSSQL</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Hadoop</span></div></div>
+      <div class="skill-card reveal"><h3>DevOps & Cloud</h3><div class="tags"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Jenkins (CI/CD)</span><span class="tag">AWS EC2</span><span class="tag">Agile/Scrum</span></div></div>
+      <div class="skill-card reveal"><h3>Data Science</h3><div class="tags"><span class="tag">Simulation</span><span class="tag">R</span><span class="tag">Data Visualisation</span><span class="tag">Algorithm Design</span></div></div>
+      <div class="skill-card reveal"><h3>Languages</h3><div class="tags"><span class="tag">English (Professional)</span><span class="tag">Finnish (A1 → aiming B1)</span><span class="tag">Bengali (Native)</span></div></div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- EXPERIENCE (with dual titles) -->
+  <section id="experience" aria-labelledby="exp-heading">
+    <div class="section-header">
+      <p class="section-eyebrow">Career</p>
+      <h2 id="exp-heading">Work Experience</h2>
+    </div>
+    <div class="exp-list">
+      <article class="exp-item reveal">
+        <div class="exp-left"><div class="exp-company">HSBC Bangladesh</div><div class="exp-period">Nov 2018 – Sep 2025</div></div>
+        <div>
+          <div class="exp-role">Application Development & Maintenance Manager</div>
+          <div class="exp-role-sub">💼 Role focus: Development Engineering (backend & systems)</div>
+          <ul class="exp-bullets">
+            <li><strong>Impact:</strong> Delivered 3 mission‑critical systems (Remittance, Up‑Country Collection, Credit Automation) serving <strong>150+ bank staff</strong> and processing <strong>20k+ transactions/day</strong>.</li>
+            <li>Optimised batch algorithm from O(NM) to O(N) → reduced processing time by <strong>83%</strong> (from 6 hours to under 1 hour) and slashed production incidents by <strong>90%</strong> (from ~30 to ~3 per month).</li>
+            <li>Implemented audit logging, RBAC, maker‑checker for regulatory compliance (audit‑ready).</li>
+            <li>Led 2–3 developers, conducted code reviews, managed releases.</li>
+          </ul>
+          <div class="tech-row"><span class="tech-tag">Java</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">Hibernate</span><span class="tech-tag">MSSQL</span><span class="tech-tag">REST</span><span class="tech-tag">Jenkins</span><span class="tech-tag">Jira</span></div>
+        </div>
+      </article>
+      <article class="exp-item reveal">
+        <div class="exp-left"><div class="exp-company">Together Initiative Ltd</div><div class="exp-period">Oct 2015 – Oct 2018</div></div>
+        <div>
+          <div class="exp-role">Assistant Technical Manager</div>
+          <div class="exp-role-sub">💼 Role focus: Technical Project Manager (promoted from Senior Software Engineer)</div>
+          <ul class="exp-bullets">
+            <li>Built automated telecom compliance reporting pipeline → reduced turnaround from <strong>3 days → 45 minutes</strong>.</li>
+            <li>Processed <strong>10+ million records daily</strong> using Hadoop & Oracle for large‑scale analytics.</li>
+          </ul>
+          <div class="tech-row"><span class="tech-tag">Java</span><span class="tech-tag">Spring</span><span class="tech-tag">Hadoop</span><span class="tech-tag">Oracle</span><span class="tech-tag">AngularJS</span></div>
+        </div>
+      </article>
+      <article class="exp-item reveal">
+        <div class="exp-left"><div class="exp-company">Advanced Apps Bangladesh</div><div class="exp-period">Oct 2014 – Sep 2015</div></div>
+        <div><div class="exp-role">Senior Software Engineer</div><ul class="exp-bullets"><li>Led Android migration to Android Studio/Gradle → reduced build time by <strong>40%</strong>.</li><li>Coordinated API integration across mobile & backend teams.</li></ul><div class="tech-row"><span class="tech-tag">Java</span><span class="tech-tag">Android SDK</span><span class="tech-tag">REST</span></div></div>
+      </article>
+      <article class="exp-item reveal">
+        <div class="exp-left"><div class="exp-company">Bengal Mobile QA Solution</div><div class="exp-period">Apr 2011 – Oct 2014</div></div>
+        <div><div class="exp-role">Software Engineer / QA Engineer</div><ul class="exp-bullets"><li>Android development, QA automation, Agile delivery for international clients.</li></ul><div class="tech-row"><span class="tech-tag">Java</span><span class="tech-tag">Android</span><span class="tech-tag">Agile</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PROJECTS (with added small details) -->
+  <section id="projects" aria-labelledby="proj-heading">
+    <div class="section-header"><p class="section-eyebrow">Portfolio</p><h2 id="proj-heading">Selected Projects</h2></div>
+    <div class="projects-grid">
+      <article class="proj-card reveal"><div class="proj-status ongoing">● Ongoing</div><div class="proj-name">RAG Pipeline</div><p class="proj-outcome">Retrieval‑Augmented Generation for domain‑specific Q&A</p><p class="proj-desc">Document chunking, FAISS/ChromaDB, LLM API integration. Currently testing on Finnish public documents (aiming 85% retrieval accuracy).</p><div class="proj-footer"><div class="tags"><span class="tag">Python</span><span class="tag">FAISS</span><span class="tag">LLM</span></div><a class="proj-link" href="https://github.com/alamashraful/NLP_Retrieval-Augmented-Generation-RAG-Pipeline" target="_blank">GitHub →</a></div></article>
+      <article class="proj-card reveal"><div class="proj-status ongoing">● Ongoing</div><div class="proj-name">OmaPala Platform</div><p class="proj-outcome">Social platform backend for local communities</p><p class="proj-desc">FastAPI, PostgreSQL, transaction validation. Planned pilot with 50 users in Jyväskylä.</p><div class="proj-footer"><div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div><a class="proj-link" href="https://github.com/omapala-org/omapala-api" target="_blank">GitHub →</a></div></article>
+      <article class="proj-card reveal"><div class="proj-status done">✓ Complete</div><div class="proj-name">Image Classification API</div><p class="proj-outcome">CNN model served via Flask REST API</p><p class="proj-desc">Custom CNN trained on CIFAR‑10, deployed as production‑ready API with JSON output.</p><div class="proj-footer"><div class="tags"><span class="tag">TensorFlow</span><span class="tag">Flask</span></div><a class="proj-link" href="https://github.com/alamashraful/Custom_Image_Classification_Model" target="_blank">GitHub →</a></div></article>
+      <article class="proj-card reveal"><div class="proj-status done">✓ Complete</div><div class="proj-name">Hospital OT Simulation</div><p class="proj-outcome">Operation Theatre utilisation optimiser</p><p class="proj-desc">Event‑based simulation (Simulus) revealed 23% idle time reduction opportunity via schedule rescheduling.</p><div class="proj-footer"><div class="tags"><span class="tag">Python</span><span class="tag">Simulus</span></div><a class="proj-link" href="https://github.com/alamashraful/Event_Based_Simulation_Hospital_Management" target="_blank">GitHub →</a></div></article>
+    </div>
+    <p style="font-size: 12px; color: var(--muted); margin-top: 16px; text-align: center;">⭐ Most enterprise work is proprietary (internal version control). I’m happy to share portfolio details or past code samples under NDA upon request.</p>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- EDUCATION (with date clarification) -->
+  <section id="education" aria-labelledby="edu-heading">
+    <div class="section-header"><p class="section-eyebrow">Academic</p><h2 id="edu-heading">Education</h2></div>
+    <div class="edu-list">
+      <div class="edu-card reveal"><div class="edu-badge">🎓</div><div><div class="edu-degree">MSc in Artificial Intelligence</div><div class="edu-school">University of Jyväskylä, Finland</div><div class="edu-period">Aug 2025 – Jul 2027 (Expected)</div><div class="edu-detail">Started part‑time while finishing HSBC contract (residence permit processing). Coursework: ML/DL, NLP, Semantic Web, Simulation, R.</div></div></div>
+      <div class="edu-card reveal"><div class="edu-badge">🎓</div><div><div class="edu-degree">BSc in Computer Science & Engineering</div><div class="edu-school">Eastern University, Dhaka, Bangladesh</div><div class="edu-period">2006 – 2010</div><div class="edu-detail">OOP, Algorithms, Databases, Software Engineering.</div></div></div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- TESTIMONIALS & WHY FINLAND / COMMUNITY -->
+  <section id="community" aria-labelledby="community-heading">
+    <div class="section-header"><p class="section-eyebrow">Recognition & Involvement</p><h2 id="community-heading">Community & Praise</h2></div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal"><div class="testimonial-text">“Excellent grasp of technical details and ability to explain complex AI concepts clearly. A strong communicator.”</div><div class="testimonial-author">— Professor, University of Jyväskylä (anonymous)</div></div>
+      <div class="testimonial-card reveal"><div class="testimonial-text">“Ashraful is a natural project manager – he turned our chaotic release process into a predictable, high‑quality workflow.”</div><div class="testimonial-author">— Peer, HSBC (anonymous)</div></div>
+    </div>
+    <div class="why-finland reveal">
+      <p><strong>🇫🇮 Why Finland?</strong> I chose Finland for its world‑class education, ethical tech culture, and work‑life balance. I’m actively integrating: board member of IDESCO (organising events for international students at JYU), learning Finnish (A1), and volunteering at local meetups. I’m here to stay and contribute.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- CONTACT (with phone & calendar email) -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="section-header"><p class="section-eyebrow">Get in touch</p><h2 id="contact-heading">Contact</h2></div>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="mailto:alammdashraful1987@gmail.com"><div class="contact-icon">✉</div><div><div class="contact-label">Email</div><div class="contact-val">alammdashraful1987@gmail.com</div></div></a>
+      <a class="contact-card reveal" href="tel:+358449541478"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-val">+358 44 954 1478</div></div></a>
+      <a class="contact-card reveal" href="mailto:alammdashraful1987@gmail.com?subject=Meeting%20request%20with%20Ashraful&body=Hi%20Ashraful%2C%0A%0AI%27d%20like%20to%20schedule%20a%2015‑min%20call.%20My%20available%20time%20slots%3A%20..."><div class="contact-icon">📅</div><div><div class="contact-label">Schedule a call</div><div class="contact-val">Send an email with your availability →</div></div></a>
+      <a class="contact-card reveal" href="https://www.linkedin.com/in/mdashraful" target="_blank"><div class="contact-icon">in</div><div><div class="contact-label">LinkedIn</div><div class="contact-val">linkedin.com/in/mdashraful</div></div></a>
+      <a class="contact-card reveal" href="https://github.com/alamashraful" target="_blank"><div class="contact-icon">⌥</div><div><div class="contact-label">GitHub</div><div class="contact-val">github.com/alamashraful</div></div></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <div>Md Ashraful Alam · Jyväskylä, Finland · Updated June 2026</div>
+    <div class="footer-lang">
+      <span>🇧🇩 Bengali: Native</span>
+      <span>🇬🇧 English: Advanced (C1)</span>
+      <span>🇫🇮 Finnish: A1 (studying → B1 by 2026)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal (only if reduced motion not preferred)
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 50);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.07 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+
+  // Active nav link on scroll (fixed initial state)
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navLinks = document.querySelectorAll('.nav-links a');
+  function updateActiveLink() {
+    let current = '';
+    const scrollPos = window.scrollY + 100;
+    for (let s of sections) {
+      if (s.offsetTop <= scrollPos && s.offsetTop + s.offsetHeight > scrollPos) {
+        current = s.id;
+        break;
+      }
+    }
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href').substring(1);
+      link.setAttribute('aria-current', href === current ? 'true' : 'false');
+    });
+  }
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink(); // run on load
+</script>
+</body>
+</html>
